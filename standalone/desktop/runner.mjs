@@ -72,6 +72,7 @@ lines.on('line', line => {
   else if (message.type === 'not-open') acknowledge('not-open');
   else if (message.type === 'selection') select(message.mask);
   else if (message.type === 'refresh') void monitor.refresh(true);
+  else if (message.type === 'retry-ag') void monitor.ag();
   else if(['login','usage','signout'].includes(message.type))void account(message.type);
 });
 child.stdin.on('error', () => {});

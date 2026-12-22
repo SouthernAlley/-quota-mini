@@ -98,7 +98,7 @@ export async function readQuota({ executable, timeoutMs = 18000, env = process.e
         }
       });
       send({ id: 0, method: 'initialize', params: {
-        clientInfo: { name: 'quota_mini_beta', title: '额度小窗', version: '0.3.0-beta.3' },
+        clientInfo: { name: 'quota_mini_beta', title: '额度小窗', version: '0.3.0-beta.4' },
       } });
     } catch {
       finish(new QuotaError('runtime', '无法启动额度读取组件。'));

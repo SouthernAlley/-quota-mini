@@ -1,4 +1,4 @@
-# Quota Mini 0.3.0-beta.3
+# Quota Mini 0.3.0-beta.4
 
 [English](README.en.md) · [隐私与登录](PRIVACY.md)
 
@@ -10,7 +10,7 @@ Windows x64 桌面额度小窗。无需安装 ChatGPT 插件。支持 Codex、Ge
 
 ![展开窗口，模拟数据](docs/large.png)
 
-两图均为模拟数据。请从 [Releases](https://github.com/SouthernAlley/-quota-mini/releases) 选择 **0.3.0-beta.3** 的 Windows x64 ZIP，解压后运行 QuotaMini-0.3.0-beta.3-win-x64.exe。旧 ChatGPT 插件使用 [v0.2.5](https://github.com/SouthernAlley/-quota-mini/releases/tag/v0.2.5) 的安装说明。
+两图均为模拟数据。请从 [Releases](https://github.com/SouthernAlley/-quota-mini/releases) 选择 **0.3.0-beta.4** 的 Windows x64 ZIP，解压后运行 QuotaMini-0.3.0-beta.4-win-x64.exe。旧 ChatGPT 插件使用 [v0.2.5](https://github.com/SouthernAlley/-quota-mini/releases/tag/v0.2.5) 的安装说明。
 
 ## 首次使用
 
@@ -21,6 +21,15 @@ Windows x64 桌面额度小窗。无需安装 ChatGPT 插件。支持 Codex、Ge
 | Work / Codex | 安装并登录 Codex，需能找到 OpenAI 本机安装下的 codex.exe 或 PATH 中的 codex.exe。此处显示 Codex 额度，不代表所有 ChatGPT 模型。 |
 | Gemini 应用 | 优先使用 Chrome，也支持 Edge。已有专用配置时继续使用原浏览器。阅读 PRIVACY.md 后，从托盘的「Gemini 账号管理」登录。看到用量后关闭专用窗口并勾选 Gemini。 |
 | AG 两组 | 另行安装并登录 Google Antigravity CLI，当前读取 %LOCALAPPDATA%\agy\bin\agy.exe。运行 agy usage --json 应能看到额度。不会自动下载或更新这个组件。 |
+
+## AG 安装与登录
+
+仅 AG 两项需要 Google Antigravity CLI。勾选时若找不到 agy.exe，会打开引导。也可从托盘 Q → AG 安装与登录随时查看。
+
+1. 打开 [Google 官方安装页](https://antigravity.google/docs/getting-started/?tab=cli)，选择 CLI 下的 Windows (PowerShell)，按官网步骤安装。小窗不会代为执行安装脚本。
+2. 重新打开 PowerShell，运行 `agy --version` 检查版本，再运行 `agy login`，在 Google 页面完成登录。
+3. 运行 `agy usage --json` 在本机确认有额度数据，请勿分享原始输出。回到小窗点「重新检测」。从勾选进入时，找到文件后会启用刚才选择的项目。取消不会新增项目。
+4. 检测仅检查 `%LOCALAPPDATA%\agy\bin\agy.exe` 是否存在，登录和额度以实际查询为准。找不到命令时请重新打开终端并核对安装位置。若已安装但无数据，检查账号和网络。
 
 ## 使用
 
@@ -34,7 +43,7 @@ Windows x64 桌面额度小窗。无需安装 ChatGPT 插件。支持 Codex、Ge
 
 面向 Windows 10/11 x64，需 .NET Framework 4.8 及 Windows PowerShell 5.1。内含 Node.js 24.24.0 和 Playwright Core 1.62.1。主程序采用 MIT 许可证，依赖的许可证分别在 runtime/LICENSE 和 node_modules/playwright-core 下。安装包未签名，请核对 SHA-256。Windows SmartScreen 可能提示未知发布者，来源或校验有疑问时请停止安装。
 
-一位朋友确认 Beta 2 在另一台电脑可用，未记录浏览器、两个菜单入口的逐项结果或运行时长。Beta 3 尚待跨机复测。仅 Edge 登录、长期运行、混合 DPI 多屏、会话过期恢复和不同代理环境仍待验证。非官方项目，与各服务商无隶属关系。
+一位朋友确认 Beta 2 在另一台电脑可用，未记录浏览器、两个菜单入口的逐项结果或运行时长。Beta 3 和 Beta 4 尚待跨机复测。仅 Edge 登录、长期运行、混合 DPI 多屏、会话过期恢复和不同代理环境仍待验证。非官方项目，与各服务商无隶属关系。
 
 
 [版本说明](docs/RELEASE.md) · [构建与测试](docs/BUILD.md)

@@ -3,7 +3,7 @@ using System;
 using System.IO;
 using System.Diagnostics;
 using System.Windows.Forms;
-[assembly:System.Reflection.AssemblyVersion("0.3.0.3")]
+[assembly:System.Reflection.AssemblyVersion("0.3.0.4")]
 class Uninstall {
   const string Key=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\SouthernAlley.QuotaMini.Beta_is1";
   public static string Resolve(){

@@ -23,9 +23,11 @@ export function makeMonitor(send, sources = [async()=>({codex:await readQuota()}
     select(mask){
       const added=mask & ~active;
       active=mask & 15;
-      return Promise.all(channels.filter(c=>c.mask&added).map(c=>run(c)));
+      return Promise.all(channels.filter(c=>c.mask&added).map(c=>run(c,c.mask===12 && c.result?.code==='missing')));
     },
     refresh(force=false){return Promise.all(channels.map(c=>run(c,force)));},
-    gemini(){return run(channels[1],true);}
+    gemini(){return run(channels[1],true);},
+    ag(){return run(channels[2],true);}
   };
 }
+

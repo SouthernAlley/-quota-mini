@@ -2,14 +2,14 @@
 AppId=SouthernAlley.QuotaMini.Beta
 AppName=Quota Mini Beta
 AppPublisher=SouthernAlley
-AppVersion=0.3.0-beta.3
-VersionInfoVersion=0.3.0.3
+AppVersion=0.3.0-beta.4
+VersionInfoVersion=0.3.0.4
 DefaultDirName={localappdata}\Programs\QuotaMiniBeta
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
-OutputBaseFilename=QuotaMini-0.3.0-beta.3-win-x64
+OutputBaseFilename=QuotaMini-0.3.0-beta.4-win-x64
 SetupIconFile=..\assets\QuotaMini.ico
 UninstallDisplayIcon={app}\QuotaMini.exe
 Compression=lzma2/normal

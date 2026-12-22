@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Text;
 using System.Reflection;
-[assembly:AssemblyVersion("0.3.0.3")]
-[assembly:AssemblyInformationalVersion("0.3.0-beta.3")]
+[assembly:AssemblyVersion("0.3.0.4")]
+[assembly:AssemblyInformationalVersion("0.3.0-beta.4")]
 namespace QuotaMini {
   static class Host {
     [STAThread] static void Main(string[] args) {

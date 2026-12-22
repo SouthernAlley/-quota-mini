@@ -77,6 +77,7 @@ namespace QuotaMini {
       Forms.MessageBox.Show(hint+"\\n错误代码："+code,"Quota Mini · Gemini",Forms.MessageBoxButtons.OK,Forms.MessageBoxIcon.Warning);
     }
     void DisposeTray(){
+      if(agGuide!=null)agGuide.Close();
       outsidePress.Stop();outsidePress.Tick-=CheckOutsidePress;
       if(tray!=null){tray.Visible=false;tray.Dispose();}if(menu!=null)menu.Dispose();if(icon!=null)icon.Dispose();
     }
@@ -106,6 +107,11 @@ namespace QuotaMini {
       for(int i=0;i<4;i++){
         int index=i;
         Item(Names[i],On(i),delegate{
+          if(index>=2 && !On(index) && !HasAgCli()){
+            menu.Close();
+            OpenAgGuide(1<<index);
+            return;
+          }
           ToggleItem(index);
           if(menu.Visible)UpdateChecks();
         }).Tag="keep";
@@ -124,6 +130,7 @@ namespace QuotaMini {
       sub.Items.Add(new Forms.ToolStripSeparator());
       sub.Items.Add("查看官方用量页",null,delegate{OpenAccount(false,false);});
       foreach(Forms.ToolStripItem row in sub.Items)SpaceRow(row);
+      Item("AG 安装与登录",false,delegate{OpenAgGuide(0);});
       try{Item("开机启动",AutoEnabled(),ToggleAuto);}
       catch(System.Security.SecurityException){Item("开机启动不可用",false,delegate{}).Enabled=false;}
       catch(UnauthorizedAccessException){Item("开机启动不可用",false,delegate{}).Enabled=false;}

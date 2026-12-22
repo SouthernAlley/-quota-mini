@@ -64,7 +64,7 @@ namespace QuotaMini {
           code=="busy"?"请关闭专用窗口，稍后自动重试":
           code=="limited"?"Google 限制了请求，请稍后再试":
           "暂时无法读取，请检查 Gemini 账号和网络";
-      }else c.note=ok?"":i==0?"检查 Codex 登录或网络":code=="missing"?"请安装 AG CLI，查看安装目录 README":"请检查 AG 登录、网络或额度格式";
+      }else c.note=ok?"":i==0?"检查 Codex 登录或网络":code=="missing"?"请打开托盘 Q → AG 安装与登录":"请检查 AG 登录、网络或额度格式";
       PaintStatus();
     }
     void PaintStatus(){

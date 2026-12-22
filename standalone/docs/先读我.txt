@@ -1,11 +1,11 @@
-﻿Quota Mini 0.3.0 Beta 3  |  Windows 10 / 11 x64 试用版
+﻿Quota Mini 0.3.0 Beta 4  |  Windows 10 / 11 x64 试用版
 
 更新旧版请先点托盘 Q → 退出小窗，关闭 Gemini 专用窗口，然后直接安装新版，无需先卸载。
 
 首次使用
 
 1. 请先把 ZIP 全部解压到一个文件夹。这个测试版没有数字签名，SmartScreen 可能提示未知发布者。若来源不明、校验不符或安全软件拦截，请先停止安装并反馈，不要关闭安全防护。
-2. 双击 QuotaMini-0.3.0-beta.3-win-x64.exe 安装，完成后启动 Quota Mini Beta。
+2. 双击 QuotaMini-0.3.0-beta.4-win-x64.exe 安装，完成后启动 Quota Mini Beta。
 3. 在屏幕右下角任务栏找薄荷绿 Q 图标。没看到就点时钟旁的向上箭头。点 Q，勾选你想看的项目。首次启动默认全部关闭，勾选后才显示小窗。
 4. 只试你平时使用的服务即可。无需安装浏览器扩展、Node.js 或 Playwright。
 
@@ -14,6 +14,15 @@
 • Work / Codex    需已安装并登录 Codex，电脑上要能找到 codex.exe。显示的是 Codex 额度。
 • Gemini 应用    请先读「隐私与登录.txt」。优先使用 Chrome，也支持 Edge。已有登录配置时请继续使用原浏览器。在托盘选「Gemini 账号管理 → 登录 / 更换账号」，自行在 Google 官网登录。看到用量后关闭专用窗口。小窗将使用这份独立会话查询。
 • AG · Gemini 和 AG · Claude/GPT    需要另外安装并登录 Antigravity CLI。当前查找 %LOCALAPPDATA%\agy\bin\agy.exe。没有 CLI 就跳过这两项。
+
+AG 安装与登录
+
+仅 AG 两项需要 Google Antigravity CLI。勾选时若找不到 agy.exe，会打开引导。也可从托盘 Q → AG 安装与登录随时查看。
+
+1. 打开 Google 官方安装页 (https://antigravity.google/docs/getting-started/?tab=cli)，选择 CLI 下的 Windows (PowerShell)，按官网步骤安装。小窗不会代为执行安装脚本。
+2. 重新打开 PowerShell，运行 agy --version 检查版本，再运行 agy login，在 Google 页面完成登录。
+3. 运行 agy usage --json 在本机确认有额度数据，请勿分享原始输出。回到小窗点「重新检测」。从勾选进入时，找到文件后会启用刚才选择的项目。取消不会新增项目。
+4. 检测仅检查 %LOCALAPPDATA%\agy\bin\agy.exe 是否存在，登录和额度以实际查询为准。找不到命令时请重新打开终端并核对安装位置。若已安装但无数据，检查账号和网络。
 
 怎么用
 

@@ -20,7 +20,7 @@ Copy-Item LICENSE,package.json,README.md,PRIVACY.md,README.en.md $stage
 $common=@('/nologo','/target:winexe','/platform:x64','/optimize+','/win32icon:assets\QuotaMini.ico','/r:System.Windows.Forms.dll','/r:System.Drawing.dll')
 & "$fw\csc.exe" @common "/out:$stage\QuotaMini.exe" installer\Launcher.cs
 if($LASTEXITCODE){throw 'launcher compilation'}
-& "$fw\csc.exe" @common "/out:$stage\QuotaWindow.exe" "/lib:$fw\WPF" '/r:PresentationCore.dll,PresentationFramework.dll,WindowsBase.dll,System.Xaml.dll,System.Web.Extensions.dll' installer\Host.cs desktop\Cards.cs desktop\QuotaWindow.cs desktop\Tray.cs desktop\TrayRenderer.cs desktop\Updates.cs
+& "$fw\csc.exe" @common "/out:$stage\QuotaWindow.exe" "/lib:$fw\WPF" '/r:PresentationCore.dll,PresentationFramework.dll,WindowsBase.dll,System.Xaml.dll,System.Web.Extensions.dll' installer\Host.cs desktop\AgGuide.cs desktop\Cards.cs desktop\QuotaWindow.cs desktop\Tray.cs desktop\TrayRenderer.cs desktop\Updates.cs
 if($LASTEXITCODE){throw 'WPF compilation'}
 & "$fw\csc.exe" @common "/out:$cache\卸载 Quota Mini Beta-$((Get-Content package.json -Raw | ConvertFrom-Json).version).exe" installer\Uninstall.cs
 if($LASTEXITCODE){throw 'uninstaller compilation'}

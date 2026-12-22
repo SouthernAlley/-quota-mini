@@ -73,3 +73,29 @@ test('manual refresh bypasses cache, hidden sources stay idle',async()=>{
  await monitor.refresh(true);
  assert.equal(calls,2);
 });
+
+test('AG setup retries only enabled AG groups and drops cached missing results',async()=>{
+  let calls=0,others=0;
+  const other=async()=>{others++;return {}};
+  const messages=[];
+  const m=makeMonitor(d=>messages.push(d),[other,other,async()=>{
+    if(++calls===1)throw Object.assign(Error(),{code:'ENOENT'});
+    return {agG:{status:'ok'},agC:{status:'ok'}};
+  }],()=>0);
+  await m.select(3);
+  await m.ag();
+  assert.equal(calls,0);
+  await m.select(7);
+  assert.equal(messages.at(-1).code,'missing');
+  await m.select(3);
+  await m.select(7);
+  assert.equal(messages.at(-1).status,'ok');
+  await m.select(15);
+  await m.ag();
+  assert.deepEqual(messages.slice(-2).map(d=>d.id),['agG','agC']);
+  assert.equal(calls,3);
+  assert.equal(others,2);
+  await m.select(0);
+  await m.ag();
+  assert.equal(calls,3);
+});
