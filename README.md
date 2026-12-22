@@ -1,8 +1,22 @@
 # Quota Mini · 额度小窗
 
+## Windows 独立桌面版 · 0.3.0-beta.3
+
+[下载 Windows x64 预发布版](https://github.com/SouthernAlley/-quota-mini/releases/tag/v0.3.0-beta.3) · [安装和使用](standalone/README.md) · [English](standalone/README.en.md) · [隐私与登录](standalone/PRIVACY.md)
+
+无需打开 ChatGPT。托盘 Q 可自由组合 Codex、Gemini 应用、AG · Gemini 和 AG · Claude/GPT。右键方块切换横竖排，左键展开看周额度。显示时每分钟后台查询，隐藏后暂停新查询。
+
+![紧凑视图，模拟数据](standalone/docs/small.png)
+
+![展开视图，模拟数据](standalone/docs/large.png)
+
+两图均为模拟数据。下载发布页的 **QuotaMini-0.3.0-beta.3-Windows-x64.zip**，核对 SHA-256 后解压。安装程序未签名，SmartScreen 可能显示警告。首次启动默认不查询。Codex 和 AG 需自行安装并登录对应 CLI。Gemini 应用使用独立 Chrome 或 Edge 配置，卸载会保留登录资料。
+
+## ChatGPT 插件 · 0.2.5 Preview
+
 Windows 桌面额度小窗，显示 **Codex / ChatGPT Work 对应额度池的剩余百分比**。
 
-当前版本：**0.2.5 Preview**。非 OpenAI 官方产品；MIT 许可证，维护者 SouthernAlley。
+插件版本：**0.2.5 Preview**。非 OpenAI 官方产品；MIT 许可证，维护者 SouthernAlley。
 
 [下载 v0.2.5 源码预览版与 SHA-256 校验文件](https://github.com/SouthernAlley/-quota-mini/releases/tag/v0.2.5)。安装前请按 [安装说明](INSTALL.md) 校验下载包。
 
